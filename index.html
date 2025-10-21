@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Modrá stránka s cookie</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="page">
+    <div class="score" id="score" aria-live="polite">skore:0</div>
+    <div id="scoreGrandma" class="score-grandma" style="display:none" aria-hidden="true">
+      <img src="cookie.png" alt="" class="mini-cookie" aria-hidden="true">
+    </div>
+    <div class="bonus" aria-hidden="true">cookie +2</div>
+    <div class="prize" aria-hidden="true">prize: 20 cookie</div>
+    <button id="leftBtn" class="left-btn" aria-label="Levé tlačítko">Upgrade</button>
+    <div class="grandma" aria-hidden="true">Babička +1 za s</div>
+    <button id="rightBtn" class="right-btn" aria-label="Babička 25skore">Babička 25skore</button>
+    <button id="cookie" class="cookie" aria-label="Cookie">
+      <img src="cookie.png" alt="Cookie" draggable="false">
+    </button>
+    <div id="crumbs" class="crumbs" aria-hidden="true"></div>
+    <button id="musicBtn" class="music-btn" aria-pressed="false" aria-label="Přehrát/zastavit klidnou hudbu">♫</button>
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

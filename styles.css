@@ -1,0 +1,217 @@
+:root{
+  --bg:#e6f0ff; /* subtle blue */
+  --accent:#4480ff;
+  --shadow: rgba(0,0,0,0.12);
+  --font: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+html,body{height:100%;margin:0;font-family:var(--font);background:var(--bg);color:#0b2540}
+
+.page{
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+/* top-left score label */
+.score{
+  position:fixed;
+  left:32px;
+  top:24px;
+  color:#000;
+  font-weight:700;
+  background:transparent;
+  font-family: var(--font);
+  font-size:26px;
+  line-height:1;
+  user-select:none;
+  pointer-events:none;
+}
+
+/* new bonus label above prize */
+.bonus{
+  position:fixed;
+  left:32px;
+  top:calc(42% - 160px);
+  color:#000;
+  font-weight:700;
+  font-family: var(--font);
+  font-size:26px;
+  line-height:1;
+  user-select:none;
+  pointer-events:none;
+}
+
+/* prize */
+.prize{
+  position:fixed;
+  left:32px;
+  top:calc(42% - 96px);
+  transform:translateY(0);
+  color:#000;
+  font-weight:700;
+  font-family: var(--font);
+  font-size:26px;
+  line-height:1;
+  user-select:none;
+  pointer-events:none;
+}
+
+/* right-side grandma label */
+.grandma{
+  position:fixed;
+  right:32px;
+  top:calc(42% - 160px);
+  color:#000;
+  font-weight:700;
+  font-family: var(--font);
+  font-size:26px;
+  line-height:1;
+  user-select:none;
+  pointer-events:none;
+}
+
+/* score-grandma label */
+.score-grandma{
+  position:fixed;
+  left:240px; /* positioned to the right of the score (doubled) */
+  top:24px;
+  color:#000;
+  font-weight:700;
+  font-family: var(--font);
+  font-size:26px;
+  line-height:1;
+  user-select:none;
+  pointer-events:none;
+}
+/* add small cookie next to the grandma label */
+.score-grandma .mini-cookie{
+  width:40px;
+  height:40px;
+  margin-right:12px;
+  pointer-events:none;
+  user-select:none;
+}
+
+/* jump animation for mini-cookie when grandma gives +1 */
+@keyframes mini-jump {
+  0%   { transform: translateY(0); }
+  30%  { transform: translateY(-10px) scale(1.06); }
+  70%  { transform: translateY(-4px) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+.score-grandma .mini-cookie.jump{
+  animation: mini-jump 420ms cubic-bezier(.2,.8,.2,1);
+}
+
+/* gentle float for persistent grandma svgs */
+@keyframes float {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+.floating-grandma {
+  animation: float 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* cookie button */
+.cookie{
+  appearance:none;
+  border:0;
+  background:transparent;
+  padding:0;
+  cursor:pointer;
+  border-radius:12px;
+  box-shadow: 0 4px 12px var(--shadow);
+  transition:transform .18s ease, box-shadow .18s ease;
+  width:180px;
+  height:180px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: transparent;
+  position:relative;
+  outline: none;
+}
+.cookie:active{transform:scale(.98); box-shadow: 0 6px 18px rgba(0,0,0,0.10);}
+
+/* cookie image fits the button */
+.cookie img{width:86%;height:86%;object-fit:contain;pointer-events:none;user-select:none;}
+
+/* crumbs that appear when clicked */
+.crumbs{
+  position:absolute;
+  pointer-events:none;
+  width:0;height:0;
+}
+
+/* small accessible hint */
+@media (prefers-reduced-motion: no-preference){
+  .cookie:hover{transform:translateY(-6px); box-shadow: 0 14px 34px rgba(0,0,0,0.14);}
+}
+
+.left-btn, .right-btn, .music-btn, .cookie {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.left-btn{
+  position:fixed;
+  left:32px;
+  top:46%;
+  transform:translateY(-50%);
+  background:#0077B6;
+  color:#fff;
+  border:0;
+  padding:18px 36px;
+  font-size:26px;
+  border-radius:12px;
+  font-weight:700;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  cursor:pointer;
+  font-family: var(--font);
+  transition:transform .16s ease, box-shadow .16s ease, opacity .12s ease;
+}
+.left-btn:active{ transform: translateY(-50%) scale(.98); box-shadow: 0 6px 14px rgba(0,0,0,0.10); }
+
+.right-btn{
+  position:fixed;
+  right:32px;
+  top:calc(42% - 96px);
+  transform:translateY(0);
+  background:#F77F00;
+  color:#fff;
+  border:0;
+  padding:18px 36px;
+  font-size:26px;
+  border-radius:12px;
+  font-weight:700;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  cursor:pointer;
+  font-family: var(--font);
+  transition:transform .16s ease, box-shadow .16s ease, opacity .12s ease;
+}
+.right-btn:active{ transform: translateY(0) scale(.98); box-shadow: 0 6px 14px rgba(0,0,0,0.10); }
+
+.music-btn{
+  position:fixed;
+  right:32px;
+  bottom:32px;
+  width:56px;
+  height:56px;
+  border-radius:12px;
+  border:0;
+  background:#0b2540;
+  color:#fff;
+  font-size:22px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 6px 14px rgba(11,37,64,0.12);
+  cursor:pointer;
+  transition:transform .14s ease, opacity .12s ease;
+}
+.music-btn:active{ transform:scale(.98); }
